@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Inter"]
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <title>Price Breakdown Details</title>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-white">
+  <div
+    class="relative flex h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-x-hidden max-w-[430px] mx-auto border-x border-gray-800">
+    <!-- TopAppBar -->
+    <div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between">
+      <a href="price.html" class="text-primary flex size-12 shrink-0 items-center justify-start cursor-pointer">
+        <span class="material-symbols-outlined">arrow_back_ios</span>
+      </a>
+      <h2
+        class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">
+        Price Breakdown</h2>
+    </div>
+    <div class="flex-1 overflow-y-auto pb-20">
+      <!-- HeadlineText & MetaText Section -->
+      <div class="flex flex-col items-center py-8">
+        <h1 class="text-gray-900 dark:text-white tracking-light text-[40px] font-bold leading-tight px-4 text-center">
+          $2,450.00</h1>
+        <p class="text-gray-500 dark:text-[#92adc9] text-sm font-medium leading-normal pt-1 px-4 text-center">Estimated
+          Total Price per Tonne</p>
+      </div>
+      <!-- Visualization Component (Infographic/Bar) -->
+      <div class="px-6 pb-8">
+        <div class="flex h-4 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-gray-800">
+          <div class="h-full bg-primary" style="width: 75%;"></div>
+          <div class="h-full bg-green-500" style="width: 15%;"></div>
+          <div class="h-full bg-red-400" style="width: 10%;"></div>
+        </div>
+        <div class="flex justify-between mt-3 px-1">
+          <div class="flex items-center gap-1.5">
+            <div class="size-2 rounded-full bg-primary"></div>
+            <span class="text-[10px] text-gray-500 dark:text-gray-400 uppercase font-bold tracking-wider">Market</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <div class="size-2 rounded-full bg-green-500"></div>
+            <span class="text-[10px] text-gray-500 dark:text-gray-400 uppercase font-bold tracking-wider">Quality</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <div class="size-2 rounded-full bg-red-400"></div>
+            <span
+              class="text-[10px] text-gray-500 dark:text-gray-400 uppercase font-bold tracking-wider">Location</span>
+          </div>
+        </div>
+      </div>
+      <!-- SectionHeader -->
+      <div class="border-t border-gray-100 dark:border-gray-800">
+        <h3 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-6">
+          Calculation Details</h3>
+      </div>
+      <!-- DescriptionList -->
+      <div class="px-4 pb-6">
+        <div class="flex justify-between gap-x-6 py-4 border-b border-gray-100 dark:border-gray-800/50">
+          <div class="flex flex-col">
+            <p class="text-gray-500 dark:text-[#92adc9] text-sm font-normal leading-normal">Base Market Price</p>
+            <p class="text-[11px] text-gray-400 dark:text-gray-500">Global ICCO Daily Price</p>
+          </div>
+          <p class="text-gray-900 dark:text-white text-base font-semibold leading-normal text-right">$2,300.00</p>
+        </div>
+        <div class="flex justify-between gap-x-6 py-4 border-b border-gray-100 dark:border-gray-800/50">
+          <div class="flex flex-col">
+            <p class="text-gray-500 dark:text-[#92adc9] text-sm font-normal leading-normal">Quality Adjustment</p>
+            <p class="text-[11px] text-green-500 font-medium">Grade A Premium (94% moisture)</p>
+          </div>
+          <p class="text-green-600 dark:text-green-500 text-base font-semibold leading-normal text-right">+$200.00</p>
+        </div>
+        <div class="flex justify-between gap-x-6 py-4 border-b border-gray-100 dark:border-gray-800/50">
+          <div class="flex flex-col">
+            <p class="text-gray-500 dark:text-[#92adc9] text-sm font-normal leading-normal">Location Adjustment</p>
+            <p class="text-[11px] text-gray-400 dark:text-gray-500" data-location="Kumasi, Ghana">Transport from Kumasi
+              Hub</p>
+          </div>
+          <p class="text-red-500 dark:text-red-400 text-base font-semibold leading-normal text-right">-$50.00</p>
+        </div>
+      </div>
+      <!-- Insight Section (Extra context for financial feel) -->
+      <div class="px-4 pb-12">
+        <div class="bg-primary/10 rounded-xl p-4 flex gap-4 items-start border border-primary/20">
+          <span class="material-symbols-outlined text-primary">info</span>
+          <div>
+            <p class="text-primary text-sm font-bold">Market Insight</p>
+            <p class="text-gray-700 dark:text-[#92adc9] text-xs leading-relaxed mt-1">Prices are currently 4% higher
+              than last week's average due to lower harvest yields in the Western region.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Action Buttons Footer -->
+    <div
+      class="p-4 pb-8 space-y-3 bg-background-light dark:bg-background-dark border-t border-gray-100 dark:border-gray-800">
+      <button onclick="sellNow()"
+        class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl transition-colors shadow-lg shadow-primary/20">
+        Sell Now
+      </button>
+      <button onclick="saveEstimate()"
+        class="w-full bg-gray-200 dark:bg-white/5 hover:bg-gray-300 dark:hover:bg-white/10 text-gray-900 dark:text-white font-semibold py-4 rounded-xl transition-colors">
+        Save Estimate
+      </button>
+    </div>
+    <!-- Navigation Bar -->
+    <div
+      class="fixed bottom-0 w-full max-w-[430px] flex justify-around items-center bg-white dark:bg-[#111a22] p-3 border-t border-slate-200 dark:border-slate-800">
+      <div class="flex flex-col items-center gap-1 text-slate-400 cursor-pointer"
+        onclick="window.location.href='price.html'">
+        <span class="material-symbols-outlined">home</span>
+        <span class="text-[10px]">Home</span>
+      </div>
+      <div class="flex flex-col items-center gap-1 text-slate-400 cursor-pointer"
+        onclick="window.location.href='data.html'">
+        <span class="material-symbols-outlined">history</span>
+        <span class="text-[10px]">History</span>
+      </div>
+      <div class="flex flex-col items-center gap-1 text-slate-400 cursor-pointer"
+        onclick="window.location.href='manual data.html'">
+        <span class="material-symbols-outlined">add_circle</span>
+        <span class="text-[10px]">New Check</span>
+      </div>
+      <div class="flex flex-col items-center gap-1 text-slate-400 cursor-pointer"
+        onclick="window.location.href='learning.html'">
+        <span class="material-symbols-outlined">school</span>
+        <span class="text-[10px]">Education</span>
+      </div>
+      <div class="flex flex-col items-center gap-1 text-slate-400 cursor-pointer"
+        onclick="window.location.href='acount.html'">
+        <span class="material-symbols-outlined">settings</span>
+        <span class="text-[10px]">Settings</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    function sellNow() {
+      alert('Sell order initiated! Your cocoa beans will be listed for sale at the current market price.');
+      // Here you can add logic to process the sell order
+    }
+
+    function saveEstimate() {
+      alert('Estimate saved! You can access it later from your saved estimates.');
+      // Here you can add logic to save the estimate to localStorage or send to server
+    }
+  </script>
+</body>
+
+</html>

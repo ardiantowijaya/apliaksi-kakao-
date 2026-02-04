@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Automated Grade Analysis</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2bee6c",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .grade-gauge {
+            background: conic-gradient(#2bee6c 88%, #23482f 0);
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-white antialiased">
+    <div
+        class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+        <!-- TopAppBar -->
+        <div
+            class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10">
+            <div class="relative z-50">
+                <button
+                    class="text-slate-900 dark:text-white flex size-12 shrink-0 items-center justify-start cursor-pointer bg-transparent border-none"
+                    onclick="window.location.href='analisis result.html'">
+                    <span class="material-symbols-outlined">arrow_back_ios</span>
+                </button>
+            </div>
+            <h2
+                class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">
+                Grade Analysis</h2>
+            <div class="flex w-12 items-center justify-end">
+                <button
+                    class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 bg-transparent text-slate-900 dark:text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+                    <span class="material-symbols-outlined">share</span>
+                </button>
+            </div>
+        </div>
+        <!-- Gauge/Badge Section -->
+        <div class="flex flex-col items-center justify-center py-8">
+            <div class="relative flex items-center justify-center w-48 h-48 rounded-full grade-gauge p-3">
+                <div class="flex flex-col items-center justify-center w-full h-full bg-background-dark rounded-full">
+                    <span class="text-primary text-4xl font-black">GRADE A</span>
+                </div>
+            </div>
+            <h1
+                class="text-slate-900 dark:text-white tracking-light text-[32px] font-bold leading-tight px-4 text-center pb-1 pt-6">
+                Premium Cocoa</h1>
+            <h2 class="text-primary text-xl font-bold leading-tight tracking-[-0.015em] px-4 text-center">Score: 88/100
+            </h2>
+        </div>
+        <!-- Fuzzy Logic Stats -->
+        <div class="px-4">
+            <p class="text-slate-500 dark:text-slate-400 text-sm font-bold uppercase tracking-wider mb-3">Fuzzy Logic
+                Parameters</p>
+            <div class="flex flex-wrap gap-4 pb-4">
+                <div class="flex min-w-[100px] flex-1 flex-col gap-2 rounded-xl p-4 bg-slate-200/50 dark:bg-[#23482f]">
+                    <p class="text-slate-600 dark:text-slate-300 text-xs font-medium uppercase">Texture</p>
+                    <p class="text-slate-900 dark:text-white tracking-tight text-xl font-bold">Good</p>
+                </div>
+                <div class="flex min-w-[100px] flex-1 flex-col gap-2 rounded-xl p-4 bg-slate-200/50 dark:bg-[#23482f]">
+                    <p class="text-slate-600 dark:text-slate-300 text-xs font-medium uppercase">Fermentation</p>
+                    <p class="text-slate-900 dark:text-white tracking-tight text-xl font-bold">Optimal</p>
+                </div>
+                <div class="flex min-w-[100px] flex-1 flex-col gap-2 rounded-xl p-4 bg-slate-200/50 dark:bg-[#23482f]">
+                    <p class="text-slate-600 dark:text-slate-300 text-xs font-medium uppercase">Moisture</p>
+                    <p class="text-slate-900 dark:text-white tracking-tight text-xl font-bold">Ideal</p>
+                </div>
+            </div>
+        </div>
+        <!-- Comparison Chart -->
+        <div class="flex flex-wrap gap-4 px-4 py-6">
+            <div class="flex min-w-72 flex-1 flex-col gap-2 bg-slate-100 dark:bg-[#1a3322] p-6 rounded-2xl">
+                <p class="text-slate-900 dark:text-white text-base font-medium leading-normal">Comparison to Premium
+                    Standard</p>
+                <div class="flex items-baseline gap-2">
+                    <p class="text-primary tracking-light text-[32px] font-bold leading-tight truncate">88%</p>
+                    <p class="text-slate-500 dark:text-[#92c9a4] text-sm font-normal leading-normal">Match Accuracy</p>
+                </div>
+                <div
+                    class="grid min-h-[140px] grid-flow-col gap-8 grid-rows-[1fr_auto] items-end justify-items-center px-6 mt-4">
+                    <div class="bg-primary/30 dark:bg-[#23482f] border-t-4 border-primary w-full rounded-t-lg"
+                        style="height: 88%;"></div>
+                    <p class="text-slate-600 dark:text-[#92c9a4] text-[11px] font-bold uppercase tracking-wider">Current
+                        Batch</p>
+                    <div class="bg-slate-300 dark:bg-[#345a41] border-t-4 border-slate-400 dark:border-[#92c9a4] w-full rounded-t-lg"
+                        style="height: 100%;"></div>
+                    <p class="text-slate-600 dark:text-[#92c9a4] text-[11px] font-bold uppercase tracking-wider">Premium
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- ML Insights List -->
+        <div class="px-4 pb-6">
+            <p class="text-slate-500 dark:text-slate-400 text-sm font-bold uppercase tracking-wider mb-3">ML
+                Intelligence Insights</p>
+            <div class="flex flex-col gap-3">
+                <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-100 dark:bg-[#1a3322]">
+                    <div class="text-primary mt-1">
+                        <span class="material-symbols-outlined">verified</span>
+                    </div>
+                    <div>
+                        <p class="text-slate-900 dark:text-white font-bold text-sm">Consistent Bean Size</p>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs">Computer vision confirms 94% uniformity in
+                            size and weight distribution.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-100 dark:bg-[#1a3322]">
+                    <div class="text-primary mt-1">
+                        <span class="material-symbols-outlined">thermostat</span>
+                    </div>
+                    <div>
+                        <p class="text-slate-900 dark:text-white font-bold text-sm">Low Defect Correlation</p>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs">Neural network detected &lt; 1% mold or
+                            insect damage markers.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-100 dark:bg-[#1a3322]">
+                    <div class="text-primary mt-1">
+                        <span class="material-symbols-outlined">eco</span>
+                    </div>
+                    <div>
+                        <p class="text-slate-900 dark:text-white font-bold text-sm">Optimal Color Profile</p>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs">Deep purple to rich brown hue indicates
+                            perfect fermentation timing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Action Buttons -->
+        <div class="mt-auto p-4 flex flex-col gap-3 pb-10">
+            <button
+                class="w-full h-14 bg-primary text-background-dark font-bold rounded-xl flex items-center justify-center gap-2"
+                onclick="window.location.href='grade clasition.html'">
+                <span class="material-symbols-outlined">arrow_forward</span>
+                Next
+            </button>
+            <button
+                class="w-full h-14 bg-transparent border-2 border-primary/50 text-primary font-bold rounded-xl flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined">picture_as_pdf</span>
+                Export Quality Report
+            </button>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const savedData = JSON.parse(localStorage.getItem('beanData') || '[]');
+            if (savedData.length > 0) {
+                const latestData = savedData[savedData.length - 1];
+
+                // Simulate AI analysis based on uploaded image
+                let qualityScore, grade, texture, fermentation, moisture, matchAccuracy;
+
+                if (latestData.image) {
+                    // Simulate AI analysis based on image data length (proxy for image complexity)
+                    const imageComplexity = latestData.image.length;
+                    const baseScore = 70 + (imageComplexity % 30); // 70-99 range
+
+                    // Simulate different quality levels
+                    if (imageComplexity > 100000) { // Large/complex images = better quality
+                        qualityScore = Math.min(98, baseScore + 10);
+                        grade = 'GRADE A+';
+                        texture = 'Excellent';
+                        fermentation = 'Perfect';
+                        moisture = 'Optimal';
+                        matchAccuracy = '95%';
+                    } else if (imageComplexity > 50000) { // Medium images = good quality
+                        qualityScore = Math.min(95, baseScore + 5);
+                        grade = 'GRADE A';
+                        texture = 'Good';
+                        fermentation = 'Optimal';
+                        moisture = 'Ideal';
+                        matchAccuracy = '88%';
+                    } else { // Small/simple images = lower quality
+                        qualityScore = Math.max(75, baseScore - 5);
+                        grade = 'GRADE B';
+                        texture = 'Fair';
+                        fermentation = 'Adequate';
+                        moisture = 'Acceptable';
+                        matchAccuracy = '75%';
+                    }
+                } else {
+                    // Fallback for scan data without image
+                    qualityScore = Math.floor(80 + Math.random() * 20);
+                    grade = qualityScore >= 90 ? 'GRADE A+' : qualityScore >= 80 ? 'GRADE A' : 'GRADE B';
+                    texture = 'Good';
+                    fermentation = 'Optimal';
+                    moisture = 'Ideal';
+                    matchAccuracy = `${Math.floor(85 + Math.random() * 15)}%`;
+                }
+
+                // Update grade gauge
+                document.querySelector('.text-4xl').textContent = grade;
+                document.querySelector('.text-xl').textContent = `Score: ${qualityScore}/100`;
+
+                // Update fuzzy logic parameters
+                const paramElements = document.querySelectorAll('.tracking-tight');
+                paramElements[0].textContent = texture;
+                paramElements[1].textContent = fermentation;
+                paramElements[2].textContent = moisture;
+
+                // Update comparison chart
+                document.querySelector('.truncate').textContent = matchAccuracy;
+                const chartBar = document.querySelector('.bg-primary\\/30');
+                const percentage = parseInt(matchAccuracy);
+                chartBar.style.height = `${percentage}%`;
+            }
+        });
+    </script>
+</body>
+
+</html>

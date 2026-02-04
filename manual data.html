@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#13ec13",
+            "cocoa-brown": "#3d2b1f",
+            "background-light": "#f6f8f6",
+            "background-dark": "#102210",
+          },
+          fontFamily: {
+            "display": ["Inter"]
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark min-h-screen font-display">
+  <div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden">
+    <!-- TopAppBar -->
+    <div
+      class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between border-b border-white/10">
+      <div class="text-cocoa-brown dark:text-white flex size-12 shrink-0 items-center justify-center cursor-pointer"
+        onclick="window.location.href='acount.html'">
+        <span class="material-symbols-outlined">arrow_back_ios</span>
+      </div>
+      <h2
+        class="text-cocoa-brown dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">
+        Manual Data Input</h2>
+    </div>
+    <div class="flex flex-col gap-2 pt-4">
+      <!-- SegmentedButtons -->
+      <div class="flex px-4 py-3">
+        <div class="flex h-12 flex-1 items-center justify-center rounded-xl bg-cocoa-brown/10 dark:bg-[#1f3a1f] p-1">
+          <label
+            class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-background-dark has-[:checked]:shadow-sm has-[:checked]:text-cocoa-brown dark:has-[:checked]:text-primary text-gray-500 dark:text-[#92c992] text-sm font-semibold leading-normal transition-all">
+            <span class="truncate">Manual</span>
+            <input checked="" class="invisible w-0" name="input_mode" type="radio" value="Manual" />
+          </label>
+          <label
+            class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-background-dark has-[:checked]:shadow-sm has-[:checked]:text-cocoa-brown dark:has-[:checked]:text-primary text-gray-500 dark:text-[#92c992] text-sm font-semibold leading-normal transition-all"
+            onclick="window.location.href='scen.html'">
+            <span class="truncate">Scan</span>
+            <input class="invisible w-0" name="input_mode" type="radio" value="Scan" />
+          </label>
+        </div>
+      </div>
+      <!-- SectionHeader -->
+      <div class="flex items-center px-4 pt-2">
+        <h3 class="text-cocoa-brown dark:text-white text-xl font-bold leading-tight tracking-tight">Bean Quality Details
+        </h3>
+      </div>
+      <form class="flex flex-col gap-1 pb-24">
+        <!-- Color TextField -->
+        <div class="flex max-w-full flex-wrap items-end gap-4 px-4 py-2">
+          <label class="flex flex-col min-w-40 flex-1">
+            <p class="text-cocoa-brown dark:text-white text-sm font-semibold leading-normal pb-2">Bean Color</p>
+            <input id="beanColor"
+              class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-cocoa-brown dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary border border-gray-300 dark:border-[#326732] bg-white dark:bg-[#193319] h-14 placeholder:text-gray-400 dark:placeholder:text-[#92c992]/50 p-4 text-base font-normal"
+              placeholder="e.g. Deep Brown" value="" />
+          </label>
+        </div>
+        <!-- Size & Weight Row -->
+        <div class="flex flex-row gap-0 px-0">
+          <div class="flex-1 flex max-w-full flex-wrap items-end gap-4 px-4 py-2">
+            <label class="flex flex-col min-w-20 flex-1">
+              <p class="text-cocoa-brown dark:text-white text-sm font-semibold leading-normal pb-2">Size (mm)</p>
+              <input id="size"
+                class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-cocoa-brown dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary border border-gray-300 dark:border-[#326732] bg-white dark:bg-[#193319] h-14 placeholder:text-gray-400 dark:placeholder:text-[#92c992]/50 p-4 text-base font-normal"
+                placeholder="0.0" type="number" value="" />
+            </label>
+          </div>
+          <div class="flex-1 flex max-w-full flex-wrap items-end gap-4 px-4 py-2">
+            <label class="flex flex-col min-w-20 flex-1">
+              <p class="text-cocoa-brown dark:text-white text-sm font-semibold leading-normal pb-2">Weight (g)</p>
+              <input id="weight"
+                class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-cocoa-brown dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary border border-gray-300 dark:border-[#326732] bg-white dark:bg-[#193319] h-14 placeholder:text-gray-400 dark:placeholder:text-[#92c992]/50 p-4 text-base font-normal"
+                placeholder="0.0" type="number" value="" />
+            </label>
+          </div>
+        </div>
+        <!-- Moisture Content -->
+        <div class="flex max-w-full flex-wrap items-end gap-4 px-4 py-2">
+          <label class="flex flex-col min-w-40 flex-1">
+            <p class="text-cocoa-brown dark:text-white text-sm font-semibold leading-normal pb-2">Moisture Content (%)
+            </p>
+            <div class="relative">
+              <input id="moisture"
+                class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-cocoa-brown dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary border border-gray-300 dark:border-[#326732] bg-white dark:bg-[#193319] h-14 placeholder:text-gray-400 dark:placeholder:text-[#92c992]/50 p-4 text-base font-normal"
+                placeholder="7.5" type="number" value="" />
+              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-[#92c992]/50">%</span>
+            </div>
+          </label>
+        </div>
+        <!-- Fermentation Level Dropdown -->
+        <div class="flex max-w-full flex-wrap items-end gap-4 px-4 py-2">
+          <label class="flex flex-col min-w-40 flex-1">
+            <p class="text-cocoa-brown dark:text-white text-sm font-semibold leading-normal pb-2">Fermentation Level</p>
+            <div class="relative">
+              <select id="fermentation"
+                class="form-select appearance-none flex w-full min-w-0 flex-1 rounded-xl text-cocoa-brown dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary border border-gray-300 dark:border-[#326732] bg-white dark:bg-[#193319] h-14 p-4 text-base font-normal">
+                <option disabled="" selected="" value="">Select level</option>
+                <option value="well">Well Fermented</option>
+                <option value="partially">Partially Fermented</option>
+                <option value="slaty">Slaty</option>
+                <option value="under">Under Fermented</option>
+              </select>
+              <span
+                class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400 dark:text-primary">expand_more</span>
+            </div>
+          </label>
+        </div>
+        <!-- Defects -->
+        <div class="flex max-w-full flex-wrap items-end gap-4 px-4 py-2">
+          <label class="flex flex-col min-w-40 flex-1">
+            <p class="text-cocoa-brown dark:text-white text-sm font-semibold leading-normal pb-2">Number of Defects</p>
+            <input id="defects"
+              class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-cocoa-brown dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary border border-gray-300 dark:border-[#326732] bg-white dark:bg-[#193319] h-14 placeholder:text-gray-400 dark:placeholder:text-[#92c992]/50 p-4 text-base font-normal"
+              placeholder="0" type="number" value="" />
+          </label>
+        </div>
+        <!-- Quantity -->
+        <div class="flex max-w-full flex-wrap items-end gap-4 px-4 py-2">
+          <label class="flex flex-col min-w-40 flex-1">
+            <p class="text-cocoa-brown dark:text-white text-sm font-semibold leading-normal pb-2">Quantity (Number of
+              Beans)</p>
+            <input id="quantity"
+              class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-cocoa-brown dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary border border-gray-300 dark:border-[#326732] bg-white dark:bg-[#193319] h-14 placeholder:text-gray-400 dark:placeholder:text-[#92c992]/50 p-4 text-base font-normal"
+              placeholder="1000" type="number" value="" />
+          </label>
+        </div>
+        <!-- Harvest Date -->
+        <div class="flex max-w-full flex-wrap items-end gap-4 px-4 py-2">
+          <label class="flex flex-col min-w-40 flex-1">
+            <p class="text-cocoa-brown dark:text-white text-sm font-semibold leading-normal pb-2">Harvest Date</p>
+            <input id="harvestDate"
+              class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-cocoa-brown dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary border border-gray-300 dark:border-[#326732] bg-white dark:bg-[#193319] h-14 placeholder:text-gray-400 dark:placeholder:text-[#92c992]/50 p-4 text-base font-normal"
+              type="date" value="" />
+          </label>
+        </div>
+        <!-- Harvest Location -->
+        <div class="flex max-w-full flex-wrap items-end gap-4 px-4 py-2">
+          <label class="flex flex-col min-w-40 flex-1">
+            <p class="text-cocoa-brown dark:text-white text-sm font-semibold leading-normal pb-2">Harvest Location</p>
+            <input id="harvestLocation"
+              class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-cocoa-brown dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary border border-gray-300 dark:border-[#326732] bg-white dark:bg-[#193319] h-14 placeholder:text-gray-400 dark:placeholder:text-[#92c992]/50 p-4 text-base font-normal"
+              placeholder="e.g. Farm A, Region X" value="" />
+          </label>
+        </div>
+      </form>
+    </div>
+    <!-- Fixed Bottom Action Area -->
+    <div class="fixed bottom-0 left-0 right-0 p-4 bg-background-light dark:bg-background-dark border-t border-white/10">
+      <button
+        class="w-full bg-primary hover:bg-primary/90 text-cocoa-brown font-bold text-lg py-4 rounded-xl shadow-lg shadow-primary/20 flex items-center justify-center gap-2"
+        onclick="saveData()">
+        <span class="material-symbols-outlined">save</span>
+        Save Data
+      </button>
+    </div>
+  </div>
+  <script>
+    function saveData() {
+      // Get form data
+      const beanColor = document.getElementById('beanColor').value;
+      const size = document.getElementById('size').value;
+      const weight = document.getElementById('weight').value;
+      const moisture = document.getElementById('moisture').value;
+      const fermentation = document.getElementById('fermentation').value;
+      const defects = document.getElementById('defects').value;
+      const quantity = document.getElementById('quantity').value;
+      const harvestDate = document.getElementById('harvestDate').value;
+      const harvestLocation = document.getElementById('harvestLocation').value;
+
+      // Create data object
+      const data = {
+        beanColor,
+        size,
+        weight,
+        moisture,
+        fermentation,
+        defects,
+        quantity,
+        harvestDate,
+        harvestLocation,
+        timestamp: new Date().toISOString()
+      };
+
+      // Save to localStorage (for demo purposes)
+      const savedData = JSON.parse(localStorage.getItem('beanData') || '[]');
+      savedData.push(data);
+      localStorage.setItem('beanData', JSON.stringify(savedData));
+
+      // Show success message
+      alert('Data saved successfully!');
+    }
+  </script>
+</body>
+
+</html>

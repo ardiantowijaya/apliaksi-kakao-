@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html class="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>AI Visual Analysis</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0df233",
+            "background-light": "#f5f8f6",
+            "background-dark": "#102213",
+          },
+          fontFamily: {
+            "display": ["Space Grotesk"]
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-white">
+  <div
+    class="relative flex h-screen w-full flex-col overflow-hidden max-w-[430px] mx-auto shadow-2xl border-x border-white/10 bg-black">
+    <!-- Top Bar -->
+    <div class="z-20 flex items-center bg-transparent p-4 pb-2 justify-between">
+      <div class="text-white flex size-12 shrink-0 items-center cursor-pointer"
+        onclick="window.location.href='manual data.html'">
+        <span class="material-symbols-outlined">close</span>
+      </div>
+      <h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">AI Visual Analysis
+      </h2>
+      <div class="flex w-12 items-center justify-end">
+        <button
+          class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 bg-transparent text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+          <span class="material-symbols-outlined">settings</span>
+        </button>
+      </div>
+    </div>
+    <!-- Live Camera Feed & AR Overlay Container -->
+    <div class="relative flex-1 overflow-hidden">
+      <!-- Simulated Camera Feed Background -->
+      <div class="absolute inset-0 z-0 bg-gradient-to-br from-amber-900 to-amber-700 opacity-80">
+        <div
+          class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMiIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjEpIi8+Cjwvc3ZnPg==')] opacity-30">
+        </div>
+      </div>
+      <!-- AR Overlays -->
+      <div class="absolute inset-0 z-10 p-6">
+        <!-- Bounding Box 1 -->
+        <div class="absolute top-[20%] left-[15%] w-32 h-32 border-2 border-primary rounded-lg">
+          <div class="absolute -top-6 left-0 bg-primary px-2 py-0.5 rounded text-[10px] font-bold text-black uppercase">
+            Healthy • 98%
+          </div>
+          <div class="absolute inset-0 border border-primary/30 animate-pulse"></div>
+        </div>
+        <!-- Bounding Box 2 -->
+        <div class="absolute top-[45%] right-[10%] w-28 h-28 border-2 border-red-500 rounded-lg">
+          <div class="absolute -top-6 left-0 bg-red-500 px-2 py-0.5 rounded text-[10px] font-bold text-white uppercase">
+            Damaged • 84%
+          </div>
+        </div>
+        <!-- Bounding Box 3 -->
+        <div class="absolute bottom-[25%] left-[20%] w-24 h-24 border-2 border-yellow-400 rounded-lg">
+          <div
+            class="absolute -top-6 left-0 bg-yellow-400 px-2 py-0.5 rounded text-[10px] font-bold text-black uppercase">
+            Molded • 72%
+          </div>
+        </div>
+        <!-- Scanning Reticle -->
+        <div class="absolute inset-0 flex items-center justify-center opacity-40 pointer-events-none">
+          <div class="w-64 h-64 border border-primary/20 rounded-full flex items-center justify-center">
+            <div class="w-48 h-48 border border-primary/40 rounded-full"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Real-time Stats Overlay -->
+      <div class="absolute top-4 right-4 z-20 w-48 space-y-2">
+        <div class="bg-black/60 backdrop-blur-md rounded-xl p-3 border border-white/10">
+          <h4 class="text-primary text-[10px] font-bold uppercase tracking-widest mb-2">Live Sensors</h4>
+          <div class="flex flex-col gap-3">
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between">
+                <p class="text-white text-[10px] font-medium">Color Analysis</p>
+                <p class="text-primary text-[10px] font-normal">75%</p>
+              </div>
+              <div class="rounded-full bg-primary/20 h-1 overflow-hidden">
+                <div class="h-full bg-primary" style="width: 75%;"></div>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between">
+                <p class="text-white text-[10px] font-medium">Texture Map</p>
+                <p class="text-primary text-[10px] font-normal">42%</p>
+              </div>
+              <div class="rounded-full bg-primary/20 h-1 overflow-hidden">
+                <div class="h-full bg-primary" style="width: 42%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Bottom Controls -->
+    <div class="z-20 bg-background-dark/90 backdrop-blur-lg border-t border-white/10 px-6 pt-6 pb-10">
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <h3 class="text-white text-lg font-bold">Detection Active</h3>
+          <p class="text-white/50 text-xs">Scanning 12 items in frame</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="size-2 rounded-full bg-primary animate-pulse"></div>
+          <span class="text-primary text-[10px] font-bold tracking-widest uppercase">Processing</span>
+        </div>
+      </div>
+      <div class="flex flex-col gap-4">
+        <button
+          class="w-full bg-primary hover:bg-primary/90 text-black font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+          onclick="window.location.href='harvest.html'">
+          <span class="material-symbols-outlined">analytics</span>
+          ANALYZE BATCH
+        </button>
+        <div class="flex items-center justify-between gap-6">
+          <button class="flex shrink-0 items-center justify-center rounded-full size-12 bg-white/10 text-white"
+            onclick="openGallery()">
+            <span class="material-symbols-outlined">photo_library</span>
+          </button>
+          <div class="flex-1 flex justify-center">
+            <button
+              class="flex shrink-0 items-center justify-center rounded-full size-20 border-4 border-primary/30 p-1">
+              <div class="size-full bg-white rounded-full flex items-center justify-center text-black">
+                <span class="material-symbols-outlined text-3xl">camera_alt</span>
+              </div>
+            </button>
+          </div>
+          <button class="flex shrink-0 items-center justify-center rounded-full size-12 bg-white/10 text-white">
+            <span class="material-symbols-outlined">flare</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- iOS Home Indicator -->
+    <div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1 bg-white/20 rounded-full z-30"></div>
+  </div>
+  <script>
+    // Update live sensors randomly
+    function updateSensors() {
+      const colorAnalysis = Math.floor(Math.random() * 100);
+      const textureMap = Math.floor(Math.random() * 100);
+
+      // Update color analysis
+      const colorElements = document.querySelectorAll('p.text-primary');
+      if (colorElements[0]) {
+        colorElements[0].textContent = colorAnalysis + '%';
+      }
+      const colorBars = document.querySelectorAll('.bg-primary');
+      if (colorBars[0]) {
+        colorBars[0].style.width = colorAnalysis + '%';
+      }
+
+      // Update texture map
+      if (colorElements[1]) {
+        colorElements[1].textContent = textureMap + '%';
+      }
+      if (colorBars[1]) {
+        colorBars[1].style.width = textureMap + '%';
+      }
+    }
+
+    function openGallery() {
+      // Create a hidden file input for image selection
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      input.style.display = 'none';
+
+      input.addEventListener('change', function (event) {
+        const file = event.target.files[0];
+        if (file) {
+          // Simulate image processing and AI analysis
+          alert('Processing image from gallery...');
+
+          // Convert image to data URL for storage
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            const imageData = e.target.result;
+
+            // Simulate AI analysis results (same as scan)
+            const mockData = {
+              beanColor: 'Deep Brown',
+              size: Math.random() * 20 + 10, // Random size between 10-30mm
+              weight: Math.random() * 2 + 0.5, // Random weight between 0.5-2.5g
+              moisture: Math.random() * 5 + 5, // Random moisture 5-10%
+              fermentation: 'well',
+              defects: Math.floor(Math.random() * 5), // Random defects 0-4
+              timestamp: new Date().toISOString(),
+              method: 'gallery',
+              image: imageData // Store the image data
+            };
+
+            // Save to localStorage
+            const savedData = JSON.parse(localStorage.getItem('beanData') || '[]');
+            savedData.push(mockData);
+            localStorage.setItem('beanData', JSON.stringify(savedData));
+
+            // Show success message
+            alert('Gallery image processed! Data saved successfully.');
+
+            // Navigate to analysis result
+            window.location.href = 'analisis result.html';
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      // Trigger the file input
+      document.body.appendChild(input);
+      input.click();
+      document.body.removeChild(input);
+    }
+
+    // Update every 2 seconds
+    setInterval(updateSensors, 2000);
+
+    // Initial update
+    updateSensors();
+  </script>
+</body>
+
+</html>

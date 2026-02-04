@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Cocoa Quality Report Preview</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0d141b] dark:text-slate-100 min-h-screen">
+    <!-- Top Navigation -->
+    <div
+        class="flex items-center bg-white dark:bg-slate-900 p-4 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-10">
+        <div class="text-primary flex size-10 shrink-0 items-center justify-center cursor-pointer"
+            onclick="window.location.href='harvest.html'">
+            <span class="material-symbols-outlined">arrow_back_ios</span>
+        </div>
+        <h2 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Report Preview</h2>
+        <div class="size-10 flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary">more_horiz</span>
+        </div>
+    </div>
+    <!-- Main Content Area (Mimicking a document) -->
+    <div class="p-4 max-w-md mx-auto mb-24">
+        <!-- Document Container -->
+        <div
+            class="bg-white dark:bg-slate-900 shadow-sm border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+            <!-- Document Header -->
+            <div class="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center gap-4">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                    <span class="material-symbols-outlined text-primary text-3xl">spa</span>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold uppercase tracking-wider">Cocoa Quality Certificate</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Official Quality Assurance Document</p>
+                </div>
+            </div>
+            <!-- Header Image -->
+            <div class="@container">
+                <div class="px-6 pt-6">
+                    <div class="w-full bg-center bg-no-repeat bg-cover flex flex-col justify-end overflow-hidden rounded-lg min-h-[160px] border border-slate-100 dark:border-slate-800"
+                        data-alt="Premium fermented cocoa beans in a wooden crate"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCXjb95yaS5t7GKeJ2f04Yy5ubbvianjARCnsrrdVGFvpKGYf4bYdbuPlDH_xiwo56-mb6yaVQTbQrEeNrySDsEaFXntQjsiZVD0UK-bIAO4oe4mBlemCBP8e84I_vI-gF6L2F3RmGdjKhTYDf5vA9bv_LSLabDdasruq9h_w33hJLgqm1dqpao6ivvB37pbDPoPQp8LTPqx8orKSIqyVK30IyYI3esqGRJaH2rD0dOatJfi-BhQZrMo9uB5sd-mCxcLlorxF_dmhQ");'>
+                    </div>
+                </div>
+            </div>
+            <!-- Summary Section -->
+            <h3 class="text-primary text-sm font-bold uppercase tracking-widest px-6 pt-6">Summary</h3>
+            <div class="px-6 py-2">
+                <div class="flex justify-between gap-x-6 py-3 border-b border-slate-50 dark:border-slate-800/50">
+                    <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Farmer Name</p>
+                    <p class="text-slate-900 dark:text-white text-sm font-semibold text-right">Amadou Traoré</p>
+                </div>
+                <div class="flex justify-between gap-x-6 py-3 border-b border-slate-50 dark:border-slate-800/50">
+                    <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Date of Check</p>
+                    <p class="text-slate-900 dark:text-white text-sm font-semibold text-right">Oct 24, 2023</p>
+                </div>
+                <div class="flex justify-between gap-x-6 py-3 border-b border-slate-50 dark:border-slate-800/50">
+                    <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Final Grade</p>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-green-100 text-green-700 text-[10px] px-2 py-0.5 rounded-full font-bold">GRADE
+                            A</span>
+                        <p class="text-slate-900 dark:text-white text-sm font-semibold text-right">Premium Export</p>
+                    </div>
+                </div>
+                <div class="flex justify-between gap-x-6 py-3">
+                    <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Estimated Price</p>
+                    <p class="text-primary text-sm font-bold text-right">$2,450.00</p>
+                </div>
+            </div>
+            <!-- Parameters Section -->
+            <div
+                class="bg-slate-50 dark:bg-slate-800/50 mt-4 px-6 py-6 border-t border-slate-100 dark:border-slate-800">
+                <h3 class="text-slate-900 dark:text-white text-sm font-bold uppercase tracking-widest pb-4">Quality
+                    Parameters</h3>
+                <div class="space-y-4">
+                    <div class="flex flex-col gap-1">
+                        <div class="flex justify-between text-xs font-medium mb-1">
+                            <span class="text-slate-600 dark:text-slate-400">Moisture Content</span>
+                            <span class="text-slate-900 dark:text-white">7.2%</span>
+                        </div>
+                        <div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-primary h-full" style="width: 72%"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <div class="flex justify-between text-xs font-medium mb-1">
+                            <span class="text-slate-600 dark:text-slate-400">Fermentation Rate</span>
+                            <span class="text-slate-900 dark:text-white">88%</span>
+                        </div>
+                        <div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-primary h-full" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <div class="flex justify-between text-xs font-medium mb-1">
+                            <span class="text-slate-600 dark:text-slate-400">Bean Count</span>
+                            <span class="text-slate-900 dark:text-white">98/100g</span>
+                        </div>
+                        <div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-primary h-full" style="width: 98%"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <div class="flex justify-between text-xs font-medium mb-1">
+                            <span class="text-slate-600 dark:text-slate-400">Mold Content</span>
+                            <span class="text-slate-900 dark:text-white">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-primary h-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer / Signature -->
+            <div class="p-6 text-center italic text-slate-400 dark:text-slate-500 text-[10px]">
+                Electronically verified by CocoaQuality Inspector #4492 on Oct 24, 2023. Valid for 30 days.
+            </div>
+        </div>
+    </div>
+    <!-- Action Buttons -->
+    <div
+        class="fixed bottom-0 left-0 right-0 p-2 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 flex gap-2 max-w-md mx-auto">
+        <button onclick="window.location.href='price.html'"
+            class="flex-1 flex items-center justify-center bg-green-500 text-white font-bold py-0.5 px-1 rounded-lg shadow-lg shadow-green-500/20 active:scale-95 transition-transform text-xs">
+            <span class="material-symbols-outlined text-sm">attach_money</span>
+            <span>View Price</span>
+        </button>
+        <button onclick="window.location.href='breakdown.html'"
+            class="flex-1 flex items-center justify-center bg-blue-500 text-white font-bold py-0.5 px-1 rounded-lg shadow-lg shadow-blue-500/20 active:scale-95 transition-transform text-xs">
+            <span class="material-symbols-outlined text-sm">analytics</span>
+            <span>Price Breakdown</span>
+        </button>
+        <button onclick="exportToPDF()"
+            class="flex-1 flex items-center justify-center bg-primary text-white font-bold py-0.5 px-1 rounded-lg shadow-lg shadow-primary/20 active:scale-95 transition-transform text-xs">
+            <span class="material-symbols-outlined text-sm">picture_as_pdf</span>
+            <span>Export as PDF</span>
+        </button>
+        <button onclick="window.print()"
+            class="flex items-center justify-center bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold py-0.5 px-1 rounded-lg active:scale-95 transition-transform text-xs">
+            <span class="material-symbols-outlined text-sm">print</span>
+            <span>Print</span>
+        </button>
+    </div>
+    <script>
+        function exportToPDF() {
+            const element = document.querySelector('.bg-white.dark\\:bg-slate-900.shadow-sm.border.border-slate-200.dark\\:border-slate-800.rounded-xl.overflow-hidden');
+            const opt = {
+                margin: 1,
+                filename: 'cocoa-quality-report.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(element).save();
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const savedData = JSON.parse(localStorage.getItem('beanData') || '[]');
+            if (savedData.length > 0) {
+                const latestData = savedData[savedData.length - 1];
+
+                // Update the background image with the uploaded cocoa image
+                if (latestData.image) {
+                    const imageDiv = document.querySelector('.w-full.bg-center.bg-no-repeat.bg-cover.flex.flex-col.justify-end.overflow-hidden.rounded-lg.min-h-\\[160px\\].border.border-slate-100.dark\\:border-slate-800');
+                    imageDiv.style.backgroundImage = `url("${latestData.image}")`;
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

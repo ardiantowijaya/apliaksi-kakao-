@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Camera Scan Input</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .camera-viewfinder {
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('image-cocoa-beans-on-table');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .scan-overlay {
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 0 9999px rgba(16, 25, 34, 0.6);
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-hidden">
+    <div class="relative flex h-screen w-full flex-col overflow-x-hidden">
+        <!-- TopAppBar -->
+        <div class="z-20 flex items-center bg-transparent p-4 pb-2 justify-between">
+            <div class="text-white flex size-12 shrink-0 items-center cursor-pointer"
+                onclick="window.location.href='manual data.html'">
+                <span class="material-symbols-outlined">close</span>
+            </div>
+            <h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Scan Cocoa
+                Beans</h2>
+            <div class="flex w-12 items-center justify-end">
+                <button
+                    class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 bg-transparent text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0"
+                    onclick="toggleFlashlight()">
+                    <span class="material-symbols-outlined" id="flashlight-icon">flashlight_on</span>
+                </button>
+            </div>
+        </div>
+        <!-- Camera Viewfinder Area -->
+        <div class="relative flex-1 flex flex-col items-center justify-center overflow-hidden">
+            <!-- Mock Camera Background -->
+            <div class="absolute inset-0 camera-viewfinder" data-alt="Camera view of dried cocoa beans spread out">
+            </div>
+            <!-- Scanning Bounding Box Overlay -->
+            <div class="z-10 relative w-72 h-72 rounded-xl scan-overlay flex items-center justify-center">
+                <div class="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-primary rounded-tl-lg"></div>
+                <div class="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-primary rounded-tr-lg"></div>
+                <div class="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-primary rounded-bl-lg"></div>
+                <div class="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-primary rounded-br-lg"></div>
+                <!-- Center Guide Line -->
+                <div class="w-full h-0.5 bg-primary/40 absolute top-1/2 -translate-y-1/2"></div>
+            </div>
+            <!-- On-screen Instructions -->
+            <div class="z-10 mt-12 w-full px-8">
+                <!-- SectionHeader Style -->
+                <h4
+                    class="text-white/90 text-sm font-bold leading-normal tracking-[0.015em] py-2 text-center drop-shadow-md">
+                    Place beans in a bright area</h4>
+                <!-- BodyText Style -->
+                <p class="text-white/80 text-sm font-normal leading-normal pb-3 pt-1 text-center drop-shadow-sm">Align
+                    cocoa beans within the frame for AI quality analysis</p>
+            </div>
+        </div>
+        <!-- Bottom Controls -->
+        <div class="z-20 bg-background-dark/80 backdrop-blur-md pb-8 pt-4">
+            <!-- ButtonGroup Style -->
+            <div class="flex justify-center mb-4">
+                <div class="flex flex-1 gap-3 flex-wrap px-4 py-3 max-w-[480px] justify-center">
+                    <button
+                        class="flex min-w-[120px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary/20 border border-primary/30 text-white text-sm font-bold leading-normal tracking-[0.015em] grow"
+                        onclick="window.location.href='manual data.html'">
+                        <span class="truncate">Manual Entry</span>
+                    </button>
+                    <button
+                        class="flex min-w-[120px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-transparent text-white/60 text-sm font-bold leading-normal tracking-[0.015em] grow"
+                        onclick="showLog()">
+                        <span class="truncate">Recent Scans</span>
+                    </button>
+                </div>
+            </div>
+            <!-- CameraControl -->
+            <div class="flex items-center justify-center gap-10 p-4">
+                <button class="flex flex-col items-center gap-1" onclick="openGallery()">
+                    <div
+                        class="flex shrink-0 items-center justify-center rounded-full size-12 bg-white/10 text-white border border-white/20">
+                        <span class="material-symbols-outlined">image</span>
+                    </div>
+                    <span class="text-[10px] uppercase font-bold tracking-wider text-white/60">Gallery</span>
+                </button>
+                <button class="flex shrink-0 items-center justify-center rounded-full size-20 bg-white p-1">
+                    <div
+                        class="size-full rounded-full border-4 border-background-dark flex items-center justify-center bg-white text-background-dark">
+                        <span class="material-symbols-outlined !text-4xl">photo_camera</span>
+                    </div>
+                </button>
+                <button class="flex flex-col items-center gap-1" onclick="showLog()">
+                    <div
+                        class="flex shrink-0 items-center justify-center rounded-full size-12 bg-white/10 text-white border border-white/20">
+                        <span class="material-symbols-outlined">history</span>
+                    </div>
+                    <span class="text-[10px] uppercase font-bold tracking-wider text-white/60">Log</span>
+                </button>
+            </div>
+        </div>
+        <!-- iOS Home Indicator Spacing -->
+        <div class="h-5 bg-background-dark/80"></div>
+    </div>
+    <script>
+        function scanAndSave() {
+            // Simulate scanning process
+            alert('Scanning cocoa beans...');
+
+            // Simulate AI analysis results
+            const mockData = {
+                beanColor: 'Deep Brown',
+                size: Math.random() * 20 + 10, // Random size between 10-30mm
+                weight: Math.random() * 2 + 0.5, // Random weight between 0.5-2.5g
+                moisture: Math.random() * 5 + 5, // Random moisture 5-10%
+                fermentation: 'well',
+                defects: Math.floor(Math.random() * 5), // Random defects 0-4
+                timestamp: new Date().toISOString(),
+                method: 'scan'
+            };
+
+            // Save to localStorage
+            const savedData = JSON.parse(localStorage.getItem('beanData') || '[]');
+            savedData.push(mockData);
+            localStorage.setItem('beanData', JSON.stringify(savedData));
+
+            // Show success message
+            alert('Scan completed! Data saved successfully.');
+
+            // Navigate to visual analysis
+            window.location.href = 'visula analisis.html';
+        }
+
+        let flashlightOn = false;
+
+        function toggleFlashlight() {
+            flashlightOn = !flashlightOn;
+            const icon = document.getElementById('flashlight-icon');
+            if (flashlightOn) {
+                icon.textContent = 'flashlight_off';
+                alert('Flashlight turned on');
+            } else {
+                icon.textContent = 'flashlight_on';
+                alert('Flashlight turned off');
+            }
+        }
+
+        function openGallery() {
+            // Create a hidden file input for image selection
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.style.display = 'none';
+
+            input.addEventListener('change', function (event) {
+                const file = event.target.files[0];
+                if (file) {
+                    // Simulate image processing and AI analysis
+                    alert('Processing image from gallery...');
+
+                    // Simulate AI analysis results (same as scan)
+                    const mockData = {
+                        beanColor: 'Deep Brown',
+                        size: Math.random() * 20 + 10, // Random size between 10-30mm
+                        weight: Math.random() * 2 + 0.5, // Random weight between 0.5-2.5g
+                        moisture: Math.random() * 5 + 5, // Random moisture 5-10%
+                        fermentation: 'well',
+                        defects: Math.floor(Math.random() * 5), // Random defects 0-4
+                        timestamp: new Date().toISOString(),
+                        method: 'gallery'
+                    };
+
+                    // Save to localStorage
+                    const savedData = JSON.parse(localStorage.getItem('beanData') || '[]');
+                    savedData.push(mockData);
+                    localStorage.setItem('beanData', JSON.stringify(savedData));
+
+                    // Show success message
+                    alert('Gallery image processed! Data saved successfully.');
+                }
+            });
+
+            // Trigger the file input
+            document.body.appendChild(input);
+            input.click();
+            document.body.removeChild(input);
+        }
+
+        function showLog() {
+            const savedData = JSON.parse(localStorage.getItem('beanData') || '[]');
+            if (savedData.length === 0) {
+                alert('No scan data available yet.');
+            } else {
+                let logMessage = 'Scan History:\n\n';
+                savedData.forEach((item, index) => {
+                    const methodText = item.method === 'scan' ? 'Scanned' : item.method === 'gallery' ? 'Gallery' : 'Manual';
+                    logMessage += `${index + 1}. ${methodText} - ${new Date(item.timestamp).toLocaleString()}\n`;
+                    logMessage += `   Color: ${item.beanColor}, Size: ${item.size?.toFixed(1) || 'N/A'}mm, Weight: ${item.weight?.toFixed(1) || 'N/A'}g\n\n`;
+                });
+                alert(logMessage);
+            }
+        }
+
+        // Add event listener to camera button
+        document.addEventListener('DOMContentLoaded', function () {
+            const cameraButton = document.querySelector('.size-20');
+            if (cameraButton) {
+                cameraButton.addEventListener('click', scanAndSave);
+            }
+        });
+    </script>
+</body>
+
+</html>
